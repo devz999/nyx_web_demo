@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="icon" type="image/png" href="nyx-favicon.png">
+  <title>Nyx Solutions – Digitalizing the Future of Sri Lanka</title>
+  <link rel="stylesheet" href="styles/global.css" />
+  <link rel="stylesheet" href="styles/home.css" />
+  <link rel="stylesheet" href="styles/waves.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- NAV -->
+<!-- WAVE BACKGROUND — fixed, sits behind all pages -->
+<div class="wave-canvas" aria-hidden="true">
+  <canvas id="waveCanvas" style="position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none;"></canvas>
+  <script>
+  (function(){
+    const canvas = document.getElementById('waveCanvas');
+    const ctx = canvas.getContext('2d');
+    let w, h, time = 0;
+
+    const waveLayers = [
+      { color: "#36d1da", amp: 50,  speed: 0.005, freq: 0.008, offset: -2, alpha: 0.55 },
+      { color: "#36d1da", amp: 70,  speed: 0.005, freq: 0.008, offset: -2, alpha: 0.35 },
+      { color: "#36d1da", amp: 100, speed: 0.005, freq: 0.008, offset: -2, alpha: 0.25 },
+      { color: '#450a69', amp: 60,  speed: 0.019, freq: 0.006, offset:  2, alpha: 0.7  },
+      { color: '#510283', amp: 100, speed: 0.019, freq: 0.006, offset:  2, alpha: 0.4  },
+      { color: '#510283', amp: 130, speed: 0.019, freq: 0.006, offset:  2, alpha: 0.35 },
+      { color: '#f97316', amp: 80,  speed: 0.002, freq: 0.005, offset:  0, alpha: 1    },
+      { color: '#f98016', amp: 105, speed: 0.002, freq: 0.005, offset:  0, alpha: 0.4  },
+      { color: '#f98016', amp: 135, speed: 0.002, freq: 0.005, offset:  0, alpha: 0.2  }
+    ];
+
+    function resize() {
+      w = canvas.width  = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    }
+
+    function drawCornerWaves(isTopLeft) {
+      ctx.save();
+      ctx.globalCompositeOperation = 'source-over';
+      if (!isTopLeft) {
+        ctx.translate(w, h);
+        ctx.rotate(Math.PI);
+      }
+      const reachX = w * 0.6;
+      const reachY = h * 0.6;
+      waveLayers.forEach((wave) => {
+        ctx.save();
+        ctx.beginPath();
+        ctx.globalAlpha = wave.alpha;
+        ctx.fillStyle = wave.color;
+        ctx.moveTo(-5, -5);
+        for (let x = 0; x <= reachX; x += 2) {
+          const taper = Math.sin((x / reachX) * Math.PI);
+          const waveIn  = Math.sin(x * wave.freq + time * wave.speed + wave.offset) * (wave.amp * taper);
+          const waveOut = Math.cos(x * wave.freq * 0.5 + time * wave.speed) * (wave.amp * 0.5 * taper);
+          const diagonalLimit = reachY * (1 - (x / reachX));
+          const y = diagonalLimit + waveIn + waveOut;
+          ctx.lineTo(x, Math.max(-5, y));
+        }
+        ctx.lineTo(reachX, -5);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      });
+      ctx.restore();
+    }
+
+    function animate() {
+      ctx.fillStyle = '#060608';
+      ctx.fillRect(0, 0, w, h);
+      time += 0.5;
+      drawCornerWaves(true);
+      drawCornerWaves(false);
+      requestAnimationFrame(animate);
+    }
+
+    window.addEventListener('resize', resize);
+    resize();
+    animate();
+  })();
+  </script>
+</div>
+  <div class="wave-blob wave-blob-2"></div>
+  <div class="wave-blob wave-blob-3"></div>
+</div>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-placeholder">
+        <img src="nyx-white.png" alt="NYX Logo" class="logo">
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="about.html">Pricing</a></li>
+      <li><a href="what-we-do.html">Basic/30K LKR</a></li>
+      <li><a href="services.html">Standard/75K LKR</a></li>
+      <li><a href="products.html">Premium/100K LKR</a></li>
+      <li><a href="contact.html" class="nav-cta">Contact Us</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">🇱🇰 Digitalizing the Future of Sri Lanka</div>
+    <h1 class="hero-title">
+      <img src="nyx0.png" alt="NYX Logo" class="logo-main"><span class="gradient-text">&nbsp;Solutions</span>
+    </h1>
+    <p class="hero-tagline">Website Development Demo</p>
+    <p class="hero-sub">Explore our website development packages—designed with competitive pricing and clear, reliable timelines to get your project launched fast and right.</p>
+    <div class="hero-actions">
+      <a href="contact.html" class="btn-primary">Get a Free Quote</a>
+      <a href="what-we-do.html" class="btn-ghost">Explore Our Packages</a>
+    </div>
+  </div>
+  <div class="hero-scroll-hint">
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+
+
+<script src="scripts/main.js"></script>
+</body>
+</html>
