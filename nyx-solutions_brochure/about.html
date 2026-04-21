@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Us – Nyx Solutions</title>
+  <link rel="stylesheet" href="styles/global.css" />
+  <link rel="stylesheet" href="styles/waves.css" />
+  <link rel="stylesheet" href="styles/about.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="wave-canvas" aria-hidden="true">
+  <canvas id="waveCanvas" style="position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none;"></canvas>
+  <script>
+  (function(){
+    const canvas = document.getElementById('waveCanvas');
+    const ctx = canvas.getContext('2d');
+    let w, h, time = 0;
+
+    const waveLayers = [
+      { color: "#36d1da", amp: 50,  speed: 0.005, freq: 0.008, offset: -2, alpha: 0.55 },
+      { color: "#36d1da", amp: 70,  speed: 0.005, freq: 0.008, offset: -2, alpha: 0.35 },
+      { color: "#36d1da", amp: 100, speed: 0.005, freq: 0.008, offset: -2, alpha: 0.25 },
+      { color: '#450a69', amp: 60,  speed: 0.019, freq: 0.006, offset:  2, alpha: 0.7  },
+      { color: '#510283', amp: 100, speed: 0.019, freq: 0.006, offset:  2, alpha: 0.4  },
+      { color: '#510283', amp: 130, speed: 0.019, freq: 0.006, offset:  2, alpha: 0.35 },
+      { color: '#f97316', amp: 80,  speed: 0.002, freq: 0.005, offset:  0, alpha: 1    },
+      { color: '#f98016', amp: 105, speed: 0.002, freq: 0.005, offset:  0, alpha: 0.4  },
+      { color: '#f98016', amp: 135, speed: 0.002, freq: 0.005, offset:  0, alpha: 0.2  }
+    ];
+
+    function resize() {
+      w = canvas.width  = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    }
+
+    function drawCornerWaves(isTopLeft) {
+      ctx.save();
+      ctx.globalCompositeOperation = 'source-over';
+      if (!isTopLeft) {
+        ctx.translate(w, h);
+        ctx.rotate(Math.PI);
+      }
+      const reachX = w * 0.6;
+      const reachY = h * 0.6;
+      waveLayers.forEach((wave) => {
+        ctx.save();
+        ctx.beginPath();
+        ctx.globalAlpha = wave.alpha;
+        ctx.fillStyle = wave.color;
+        ctx.moveTo(-5, -5);
+        for (let x = 0; x <= reachX; x += 2) {
+          const taper = Math.sin((x / reachX) * Math.PI);
+          const waveIn  = Math.sin(x * wave.freq + time * wave.speed + wave.offset) * (wave.amp * taper);
+          const waveOut = Math.cos(x * wave.freq * 0.5 + time * wave.speed) * (wave.amp * 0.5 * taper);
+          const diagonalLimit = reachY * (1 - (x / reachX));
+          const y = diagonalLimit + waveIn + waveOut;
+          ctx.lineTo(x, Math.max(-5, y));
+        }
+        ctx.lineTo(reachX, -5);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      });
+      ctx.restore();
+    }
+
+    function animate() {
+      ctx.fillStyle = '#060608';
+      ctx.fillRect(0, 0, w, h);
+      time += 0.5;
+      drawCornerWaves(true);
+      drawCornerWaves(false);
+      requestAnimationFrame(animate);
+    }
+
+    window.addEventListener('resize', resize);
+    resize();
+    animate();
+  })();
+  </script>
+</div>
+  <div class="wave-blob wave-blob-2"></div>
+  <div class="wave-blob wave-blob-3"></div>
+</div>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-placeholder">
+        <span class="logo-icon">✦</span>
+        <span class="logo-text">NYX</span>
+      </div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="what-we-do.html">What We Do</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="contact.html" class="nav-cta">Contact Us</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="container">
+    <span class="section-tag">Who We Are</span>
+    <h1>Built by <span class="gradient-text">Dreamers</span>, Driven by Data</h1>
+    <p>We're a team of engineers, designers, and strategists united by one belief — Sri Lanka deserves world-class technology.</p>
+  </div>
+</section>
+
+<!-- STORY SECTION -->
+<section class="story-section">
+  <div class="container">
+    <div class="story-grid">
+      <div class="story-text">
+        <span class="section-tag">Our Story</span>
+        <h2>From a <span class="gradient-text">Garage to the Cloud</span></h2>
+        <p>Old boys of S. Thomas’ College, Mount Lavinia, Devshan, Amesh, and Ravishka bring a shared foundation of discipline, collaboration, and long-standing trust to the company. Now based across Singapore, Melbourne, and Tasmania, they continue to work closely together, combining diverse perspectives and experiences to drive the company’s vision, execution, and growth.</p>
+        <p>Together, they bring a complementary blend of expertise across nanofabrication research, software engineering, and cybersecurity. This combination enables the team to approach problems holistically—from deep technical innovation to scalable software development and secure system design—delivering robust, end-to-end solutions.</p>
+        <p>We chose the name "Nyx" — the Greek goddess of night — because we believe the greatest breakthroughs happen when others aren't looking. While the world sleeps, we build the future.</p>
+      </div>
+      <div class="story-visual">
+        <div class="story-card-stack">
+          <div class="story-stat-card">
+            <span class="stat-num gradient-text">2017</span>
+            <span class="stat-desc">Founded in Colombo</span>
+          </div>
+          <div class="story-stat-card accent">
+            <span class="stat-num gradient-text">12+</span>
+            <span class="stat-desc">Industries Served</span>
+          </div>
+          <div class="story-stat-card">
+            <span class="stat-num gradient-text">50+</span>
+            <span class="stat-desc">Team Members</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDERS -->
+<section class="founders-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">The Founders</span>
+      <h2>The Minds Behind <span class="gradient-text">Nyx</span></h2>
+    </div>
+    <div class="founders-grid">
+      <!-- Founder 1 -->
+      <div class="founder-card">
+        <div class="founder-image-wrap">
+          <div class="founder-image-placeholder">
+            <span class="founder-initials">AW</span>
+            <div class="founder-glow"></div>
+          </div>
+          <div class="founder-badge">Co-Founder & CEO</div>
+        </div>
+        <div class="founder-info">
+          <h3>Devshan Fernando</h3>
+          <span class="founder-role">Chief Executive Officer</span>
+          <p class="founder-bio">Engineering Science graduate from the National University of Singapore (NUS), with 3 years of research experience at the NUS Centre for Biomedical and Intelligent Systems (CBIS) and the NUS–AMAT Corporate Laboratory. He specializes in systems-level thinking across computational modelling, engineering design, and applied technology development, bridging deep research with scalable software solutions.</p>
+          <div class="founder-tags">
+            <span>Strategy</span>
+            <span>Architecture</span>
+            <span>Leadership</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Founder 2 -->
+      <div class="founder-card featured">
+        <div class="founder-image-wrap">
+          <div class="founder-image-placeholder">
+            <span class="founder-initials">DL</span>
+            <div class="founder-glow orange"></div>
+          </div>
+          <div class="founder-badge orange">Co-Founder & CTO</div>
+        </div>
+        <div class="founder-info">
+          <h3>Amesh Fernando</h3>
+          <span class="founder-role">Chief Technology Officer</span>
+          <p class="founder-bio">10+ years in AI/ML and IoT systems development. PhD in Artificial Intelligence from University of Colombo. Former Research Scientist at Dialog Axiata. Dilini drives Nyx's technical innovation, overseeing R&D and ensuring all products meet global engineering standards.</p>
+          <div class="founder-tags">
+            <span>AI/ML</span>
+            <span>IoT</span>
+            <span>Research</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Founder 3 -->
+      <div class="founder-card">
+        <div class="founder-image-wrap">
+          <div class="founder-image-placeholder">
+            <span class="founder-initials">RP</span>
+            <div class="founder-glow blue"></div>
+          </div>
+          <div class="founder-badge blue">Co-Founder & COO</div>
+        </div>
+        <div class="founder-info">
+          <h3>Ravishkha Mendis</h3>
+          <span class="founder-role">Chief Operating Officer</span>
+          <p class="founder-bio">15+ years in business development and digital transformation consulting. MBA from INSEAD Singapore. Led digital transitions at John Keells Holdings and Brandix. Raveendra ensures operational excellence, client satisfaction, and Nyx's continued growth across South Asia.</p>
+          <div class="founder-tags">
+            <span>Operations</span>
+            <span>Consulting</span>
+            <span>Growth</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="team-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Our Team</span>
+      <h2>The People Who <span class="gradient-text">Make It Happen</span></h2>
+    </div>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-avatar" style="background: linear-gradient(135deg, #8b5cf6, #3b82f6);">SK</div>
+        <h4>Sachini Kumari</h4>
+        <span>Lead IoT Engineer</span>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="background: linear-gradient(135deg, #f97316, #8b5cf6);">TF</div>
+        <h4>Tharindu Fernando</h4>
+        <span>Senior AI Engineer</span>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="background: linear-gradient(135deg, #3b82f6, #8b5cf6);">NR</div>
+        <h4>Nimesha Rajapaksa</h4>
+        <span>UX/UI Design Lead</span>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="background: linear-gradient(135deg, #8b5cf6, #f97316);">KJ</div>
+        <h4>Kasun Jayawardene</h4>
+        <span>Full Stack Developer</span>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="background: linear-gradient(135deg, #3b82f6, #f97316);">MH</div>
+        <h4>Mihiri Hathurusinghe</h4>
+        <span>Cloud Infrastructure Lead</span>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="background: linear-gradient(135deg, #6d28d9, #3b82f6);">SB</div>
+        <h4>Saman Bandara</h4>
+        <span>Data Scientist</span>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="background: linear-gradient(135deg, #f97316, #3b82f6);">PR</div>
+        <h4>Prasadi Ranatunga</h4>
+        <span>Project Manager</span>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="background: linear-gradient(135deg, #8b5cf6, #6d28d9);">DM</div>
+        <h4>Dinesh Marasinghe</h4>
+        <span>DevOps Engineer</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION VISION (repeated on about page with expansion) -->
+<section class="values-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">What Drives Us</span>
+      <h2>Our <span class="gradient-text">Values</span></h2>
+    </div>
+    <div class="values-grid">
+      <div class="value-card">
+        <div class="value-icon">🔥</div>
+        <h4>Bold Innovation</h4>
+        <p>We challenge conventions and explore uncharted digital territories to solve problems no one else dares to tackle.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">🤝</div>
+        <h4>Client First</h4>
+        <p>Every decision we make starts with one question: will this create real, measurable value for our clients?</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">🌱</div>
+        <h4>Local Roots, Global Standards</h4>
+        <p>Proudly Sri Lankan. We build to global benchmarks while staying deeply connected to our island's unique context.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">🔐</div>
+        <h4>Integrity & Transparency</h4>
+        <p>No surprises, no shortcuts. We deliver what we promise, on time, with full accountability at every step.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo-placeholder small">
+          <span class="logo-icon">✦</span>
+          <span class="logo-text">NYX</span>
+        </div>
+        <p>Digitalizing the Future of Sri Lanka</p>
+        <div class="social-links">
+          <a href="#" class="social-btn">in</a>
+          <a href="#" class="social-btn">tw</a>
+          <a href="#" class="social-btn">fb</a>
+          <a href="#" class="social-btn">ig</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="what-we-do.html">What We Do</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="products.html">Products</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="services.html">IoT Solutions</a></li>
+          <li><a href="services.html">AI Solutions</a></li>
+          <li><a href="services.html">SaaS Development</a></li>
+          <li><a href="services.html">Digitalization</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li>📍 Colombo 03, Sri Lanka</li>
+          <li>📞 +94 11 234 5678</li>
+          <li>✉️ hello@nyxsolutions.lk</li>
+          <li><a href="contact.html">Get a Quote</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Nyx Solutions (Pvt) Ltd. All rights reserved.</p>
+      <p>Crafted with purpose in 🇱🇰 Sri Lanka</p>
+    </div>
+  </div>
+</footer>
+
+<script src="scripts/main.js"></script>
+</body>
+</html>

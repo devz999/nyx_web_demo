@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Services – Nyx Solutions</title>
+  <link rel="stylesheet" href="styles/global.css" />
+  <link rel="stylesheet" href="styles/waves.css" />
+  <link rel="stylesheet" href="styles/services.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="wave-canvas" aria-hidden="true">
+  <canvas id="waveCanvas" style="position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none;"></canvas>
+  <script>
+  (function(){
+    const canvas = document.getElementById('waveCanvas');
+    const ctx = canvas.getContext('2d');
+    let w, h, time = 0;
+
+    const waveLayers = [
+      { color: "#36d1da", amp: 50,  speed: 0.005, freq: 0.008, offset: -2, alpha: 0.55 },
+      { color: "#36d1da", amp: 70,  speed: 0.005, freq: 0.008, offset: -2, alpha: 0.35 },
+      { color: "#36d1da", amp: 100, speed: 0.005, freq: 0.008, offset: -2, alpha: 0.25 },
+      { color: '#450a69', amp: 60,  speed: 0.019, freq: 0.006, offset:  2, alpha: 0.7  },
+      { color: '#510283', amp: 100, speed: 0.019, freq: 0.006, offset:  2, alpha: 0.4  },
+      { color: '#510283', amp: 130, speed: 0.019, freq: 0.006, offset:  2, alpha: 0.35 },
+      { color: '#f97316', amp: 80,  speed: 0.002, freq: 0.005, offset:  0, alpha: 1    },
+      { color: '#f98016', amp: 105, speed: 0.002, freq: 0.005, offset:  0, alpha: 0.4  },
+      { color: '#f98016', amp: 135, speed: 0.002, freq: 0.005, offset:  0, alpha: 0.2  }
+    ];
+
+    function resize() {
+      w = canvas.width  = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    }
+
+    function drawCornerWaves(isTopLeft) {
+      ctx.save();
+      ctx.globalCompositeOperation = 'source-over';
+      if (!isTopLeft) {
+        ctx.translate(w, h);
+        ctx.rotate(Math.PI);
+      }
+      const reachX = w * 0.6;
+      const reachY = h * 0.6;
+      waveLayers.forEach((wave) => {
+        ctx.save();
+        ctx.beginPath();
+        ctx.globalAlpha = wave.alpha;
+        ctx.fillStyle = wave.color;
+        ctx.moveTo(-5, -5);
+        for (let x = 0; x <= reachX; x += 2) {
+          const taper = Math.sin((x / reachX) * Math.PI);
+          const waveIn  = Math.sin(x * wave.freq + time * wave.speed + wave.offset) * (wave.amp * taper);
+          const waveOut = Math.cos(x * wave.freq * 0.5 + time * wave.speed) * (wave.amp * 0.5 * taper);
+          const diagonalLimit = reachY * (1 - (x / reachX));
+          const y = diagonalLimit + waveIn + waveOut;
+          ctx.lineTo(x, Math.max(-5, y));
+        }
+        ctx.lineTo(reachX, -5);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      });
+      ctx.restore();
+    }
+
+    function animate() {
+      ctx.fillStyle = '#060608';
+      ctx.fillRect(0, 0, w, h);
+      time += 0.5;
+      drawCornerWaves(true);
+      drawCornerWaves(false);
+      requestAnimationFrame(animate);
+    }
+
+    window.addEventListener('resize', resize);
+    resize();
+    animate();
+  })();
+  </script>
+</div>
+  <div class="wave-blob wave-blob-2"></div>
+  <div class="wave-blob wave-blob-3"></div>
+</div>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-placeholder"><span class="logo-icon">✦</span><span class="logo-text">NYX</span></div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="what-we-do.html">What We Do</a></li>
+      <li><a href="services.html" class="active">Services</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="contact.html" class="nav-cta">Contact Us</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="container">
+    <span class="section-tag">What We Offer</span>
+    <h1>Our <span class="gradient-text">Services</span></h1>
+    <p>Comprehensive technology services engineered for the modern enterprise. Every engagement is bespoke, every outcome is measurable.</p>
+  </div>
+</section>
+
+<!-- SERVICES DETAILED -->
+<section class="services-section">
+  <div class="container">
+
+    <div class="service-detail" id="iot">
+      <div class="service-detail-badge">01</div>
+      <div class="service-detail-grid">
+        <div class="service-detail-text">
+          <span class="service-label iot">IoT Solutions</span>
+          <h2>Connect the Physical World to <span class="gradient-text">Digital Intelligence</span></h2>
+          <p>We design, build, and deploy end-to-end IoT systems that bridge the gap between your physical operations and the cloud. Our embedded engineers, firmware specialists, and cloud architects work as one team to deliver cohesive, production-grade solutions.</p>
+          <p>Whether you need a single sensor deployment or a nationwide connected infrastructure, we scale to your ambition.</p>
+          <div class="service-deliverables">
+            <h4>What You Get</h4>
+            <div class="deliverables-grid">
+              <div class="deliverable">🔌 Custom Sensor Networks</div>
+              <div class="deliverable">📡 Edge Computing Systems</div>
+              <div class="deliverable">☁️ Cloud IoT Platforms</div>
+              <div class="deliverable">📊 Real-Time Dashboards</div>
+              <div class="deliverable">🔔 Predictive Alert Systems</div>
+              <div class="deliverable">🔐 Device Security Layers</div>
+            </div>
+          </div>
+          <a href="contact.html" class="btn-primary">Discuss Your IoT Project</a>
+        </div>
+        <div class="service-detail-visual iot-visual">
+          <div class="visual-card">
+            <div class="vc-stat"><span class="vc-num gradient-text">10K+</span><span>Devices Managed</span></div>
+            <div class="vc-stat"><span class="vc-num gradient-text">99.7%</span><span>System Uptime</span></div>
+            <div class="vc-stat"><span class="vc-num gradient-text">12ms</span><span>Avg. Latency</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="service-divider"></div>
+
+    <div class="service-detail" id="ai">
+      <div class="service-detail-badge">02</div>
+      <div class="service-detail-grid reversed">
+        <div class="service-detail-visual ai-visual">
+          <div class="visual-card">
+            <div class="vc-stat"><span class="vc-num gradient-text">40+</span><span>AI Models Deployed</span></div>
+            <div class="vc-stat"><span class="vc-num gradient-text">93%</span><span>Average Accuracy</span></div>
+            <div class="vc-stat"><span class="vc-num gradient-text">3×</span><span>ROI Improvement</span></div>
+          </div>
+        </div>
+        <div class="service-detail-text">
+          <span class="service-label ai">AI Solutions</span>
+          <h2>Make Your Business <span class="gradient-text">Intelligently</span> Autonomous</h2>
+          <p>We translate AI research into practical, high-impact tools. Our machine learning engineers have shipped AI systems across banking, healthcare, retail, and manufacturing — and we know the difference between AI that demos well and AI that delivers in production.</p>
+          <div class="service-deliverables">
+            <h4>What You Get</h4>
+            <div class="deliverables-grid">
+              <div class="deliverable">🤖 Custom ML Models</div>
+              <div class="deliverable">💬 NLP & Chatbot Systems</div>
+              <div class="deliverable">👁️ Computer Vision</div>
+              <div class="deliverable">📈 Predictive Analytics</div>
+              <div class="deliverable">🛡️ Fraud Detection</div>
+              <div class="deliverable">🎯 Recommendation Engines</div>
+            </div>
+          </div>
+          <a href="contact.html" class="btn-primary">Start an AI Project</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="service-divider"></div>
+
+    <div class="service-detail" id="saas">
+      <div class="service-detail-badge">03</div>
+      <div class="service-detail-grid">
+        <div class="service-detail-text">
+          <span class="service-label saas">SaaS Solutions</span>
+          <h2>Launch Cloud Platforms Built to <span class="gradient-text">Scale Infinitely</span></h2>
+          <p>From greenfield SaaS startups to enterprise platform modernizations, we engineer cloud-native software that performs under pressure. Our teams follow agile practices, deploy continuously, and obsess over uptime, performance, and security.</p>
+          <div class="service-deliverables">
+            <h4>What You Get</h4>
+            <div class="deliverables-grid">
+              <div class="deliverable">🏗️ Multi-Tenant Architecture</div>
+              <div class="deliverable">🔌 API-First Design</div>
+              <div class="deliverable">📦 Microservices Systems</div>
+              <div class="deliverable">⚡ Serverless Functions</div>
+              <div class="deliverable">🔄 CI/CD Automation</div>
+              <div class="deliverable">📊 Usage Analytics</div>
+            </div>
+          </div>
+          <a href="contact.html" class="btn-primary">Build Your SaaS Product</a>
+        </div>
+        <div class="service-detail-visual saas-visual">
+          <div class="visual-card">
+            <div class="vc-stat"><span class="vc-num gradient-text">25+</span><span>SaaS Platforms Launched</span></div>
+            <div class="vc-stat"><span class="vc-num gradient-text">99.9%</span><span>Platform Availability</span></div>
+            <div class="vc-stat"><span class="vc-num gradient-text">AWS</span><span>Certified Partner</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="service-divider"></div>
+
+    <div class="service-detail" id="digital">
+      <div class="service-detail-badge">04</div>
+      <div class="service-detail-grid reversed">
+        <div class="service-detail-visual digital-visual">
+          <div class="visual-card">
+            <div class="vc-stat"><span class="vc-num gradient-text">60+</span><span>Enterprises Transformed</span></div>
+            <div class="vc-stat"><span class="vc-num gradient-text">45%</span><span>Avg. Cost Reduction</span></div>
+            <div class="vc-stat"><span class="vc-num gradient-text">3mo</span><span>Avg. Time to Value</span></div>
+          </div>
+        </div>
+        <div class="service-detail-text">
+          <span class="service-label digital">Digitalization</span>
+          <h2>Modernize Operations, <span class="gradient-text">Liberate Your Teams</span></h2>
+          <p>Digital transformation isn't a project — it's a journey. We walk it with you. From mapping current processes to running change management workshops, we ensure every digitalization effort sticks and delivers ROI your leadership can see.</p>
+          <div class="service-deliverables">
+            <h4>What You Get</h4>
+            <div class="deliverables-grid">
+              <div class="deliverable">📋 Digital Audit Reports</div>
+              <div class="deliverable">🗺️ Transformation Roadmaps</div>
+              <div class="deliverable">🔁 Workflow Automation</div>
+              <div class="deliverable">🏢 ERP Implementation</div>
+              <div class="deliverable">📄 Paperless Transitions</div>
+              <div class="deliverable">🧭 Change Management</div>
+            </div>
+          </div>
+          <a href="contact.html" class="btn-primary">Begin Your Transformation</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PRICING HINT -->
+<section class="pricing-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Engagement Models</span>
+      <h2>Flexible <span class="gradient-text">Pricing</span> for Every Stage</h2>
+    </div>
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <h3>Project-Based</h3>
+        <p class="pricing-sub">Best for defined deliverables</p>
+        <p>Fixed scope, timeline, and budget. Perfect for companies with a specific problem to solve or a product to launch.</p>
+        <ul>
+          <li>✓ Fixed cost transparency</li>
+          <li>✓ Clear milestones</li>
+          <li>✓ Defined acceptance criteria</li>
+        </ul>
+        <a href="contact.html" class="btn-ghost">Get a Quote</a>
+      </div>
+      <div class="pricing-card featured">
+        <div class="pricing-badge">Most Popular</div>
+        <h3>Retainer / Partnership</h3>
+        <p class="pricing-sub">Best for ongoing innovation</p>
+        <p>A dedicated Nyx team embedded in your business — continuous delivery, priority support, and strategic guidance.</p>
+        <ul>
+          <li>✓ Dedicated team allocation</li>
+          <li>✓ Monthly sprints & reviews</li>
+          <li>✓ Strategic advisory included</li>
+        </ul>
+        <a href="contact.html" class="btn-primary">Explore Partnership</a>
+      </div>
+      <div class="pricing-card">
+        <h3>Consulting Sprint</h3>
+        <p class="pricing-sub">Best for strategic clarity</p>
+        <p>A focused 2–4 week engagement delivering an actionable digital strategy report, technical audit, and transformation roadmap.</p>
+        <ul>
+          <li>✓ Deep-dive discovery</li>
+          <li>✓ Prioritized action plan</li>
+          <li>✓ No long-term commitment</li>
+        </ul>
+        <a href="contact.html" class="btn-ghost">Book a Sprint</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="logo-placeholder small"><span class="logo-icon">✦</span><span class="logo-text">NYX</span></div><p>Digitalizing the Future of Sri Lanka</p><div class="social-links"><a href="#" class="social-btn">in</a><a href="#" class="social-btn">tw</a><a href="#" class="social-btn">fb</a><a href="#" class="social-btn">ig</a></div></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="about.html">About Us</a></li><li><a href="what-we-do.html">What We Do</a></li><li><a href="services.html">Services</a></li><li><a href="products.html">Products</a></li></ul></div>
+      <div class="footer-col"><h4>Services</h4><ul><li><a href="services.html">IoT Solutions</a></li><li><a href="services.html">AI Solutions</a></li><li><a href="services.html">SaaS Development</a></li><li><a href="services.html">Digitalization</a></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><ul><li>📍 Colombo 03, Sri Lanka</li><li>📞 +94 11 234 5678</li><li>✉️ hello@nyxsolutions.lk</li><li><a href="contact.html">Get a Quote</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 Nyx Solutions (Pvt) Ltd. All rights reserved.</p><p>Crafted with purpose in 🇱🇰 Sri Lanka</p></div>
+  </div>
+</footer>
+
+<script src="scripts/main.js"></script>
+</body>
+</html>

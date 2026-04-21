@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Products – Nyx Solutions</title>
+  <link rel="stylesheet" href="styles/global.css" />
+  <link rel="stylesheet" href="styles/waves.css" />
+  <link rel="stylesheet" href="styles/products.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="wave-canvas" aria-hidden="true">
+  <canvas id="waveCanvas" style="position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none;"></canvas>
+  <script>
+  (function(){
+    const canvas = document.getElementById('waveCanvas');
+    const ctx = canvas.getContext('2d');
+    let w, h, time = 0;
+
+    const waveLayers = [
+      { color: "#36d1da", amp: 50,  speed: 0.005, freq: 0.008, offset: -2, alpha: 0.55 },
+      { color: "#36d1da", amp: 70,  speed: 0.005, freq: 0.008, offset: -2, alpha: 0.35 },
+      { color: "#36d1da", amp: 100, speed: 0.005, freq: 0.008, offset: -2, alpha: 0.25 },
+      { color: '#450a69', amp: 60,  speed: 0.019, freq: 0.006, offset:  2, alpha: 0.7  },
+      { color: '#510283', amp: 100, speed: 0.019, freq: 0.006, offset:  2, alpha: 0.4  },
+      { color: '#510283', amp: 130, speed: 0.019, freq: 0.006, offset:  2, alpha: 0.35 },
+      { color: '#f97316', amp: 80,  speed: 0.002, freq: 0.005, offset:  0, alpha: 1    },
+      { color: '#f98016', amp: 105, speed: 0.002, freq: 0.005, offset:  0, alpha: 0.4  },
+      { color: '#f98016', amp: 135, speed: 0.002, freq: 0.005, offset:  0, alpha: 0.2  }
+    ];
+
+    function resize() {
+      w = canvas.width  = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    }
+
+    function drawCornerWaves(isTopLeft) {
+      ctx.save();
+      ctx.globalCompositeOperation = 'source-over';
+      if (!isTopLeft) {
+        ctx.translate(w, h);
+        ctx.rotate(Math.PI);
+      }
+      const reachX = w * 0.6;
+      const reachY = h * 0.6;
+      waveLayers.forEach((wave) => {
+        ctx.save();
+        ctx.beginPath();
+        ctx.globalAlpha = wave.alpha;
+        ctx.fillStyle = wave.color;
+        ctx.moveTo(-5, -5);
+        for (let x = 0; x <= reachX; x += 2) {
+          const taper = Math.sin((x / reachX) * Math.PI);
+          const waveIn  = Math.sin(x * wave.freq + time * wave.speed + wave.offset) * (wave.amp * taper);
+          const waveOut = Math.cos(x * wave.freq * 0.5 + time * wave.speed) * (wave.amp * 0.5 * taper);
+          const diagonalLimit = reachY * (1 - (x / reachX));
+          const y = diagonalLimit + waveIn + waveOut;
+          ctx.lineTo(x, Math.max(-5, y));
+        }
+        ctx.lineTo(reachX, -5);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      });
+      ctx.restore();
+    }
+
+    function animate() {
+      ctx.fillStyle = '#060608';
+      ctx.fillRect(0, 0, w, h);
+      time += 0.5;
+      drawCornerWaves(true);
+      drawCornerWaves(false);
+      requestAnimationFrame(animate);
+    }
+
+    window.addEventListener('resize', resize);
+    resize();
+    animate();
+  })();
+  </script>
+</div>
+  <div class="wave-blob wave-blob-2"></div>
+  <div class="wave-blob wave-blob-3"></div>
+</div>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-placeholder"><span class="logo-icon">✦</span><span class="logo-text">NYX</span></div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="what-we-do.html">What We Do</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="products.html" class="active">Products</a></li>
+      <li><a href="contact.html" class="nav-cta">Contact Us</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="container">
+    <span class="section-tag">Our Product Suite</span>
+    <h1>Built by Nyx, <span class="gradient-text">Owned by You</span></h1>
+    <p>A suite of ready-to-deploy products designed for Sri Lankan enterprises — no lengthy customization, no massive upfront costs.</p>
+  </div>
+</section>
+
+<!-- PRODUCT FEATURE CARDS -->
+<section class="products-section">
+  <div class="container">
+
+    <div class="product-hero-card">
+      <div class="phc-badge">Flagship Product</div>
+      <div class="phc-grid">
+        <div class="phc-content">
+          <div class="product-icon-lg">🌐</div>
+          <h2>NyxConnect <span class="gradient-text">IoT Platform</span></h2>
+          <p class="phc-tagline">The all-in-one IoT management platform for Sri Lankan enterprises</p>
+          <p>NyxConnect is our flagship IoT orchestration platform that lets businesses deploy, monitor, and manage thousands of connected devices through a single, intuitive dashboard. Built for reliability, security, and scale.</p>
+          <ul class="product-features">
+            <li>Real-time device monitoring & control</li>
+            <li>Automated alert & escalation rules</li>
+            <li>Multi-site, multi-tenant deployment</li>
+            <li>REST & MQTT API integrations</li>
+            <li>Offline-first edge computing support</li>
+            <li>Role-based access & audit trails</li>
+          </ul>
+          <div class="product-actions">
+            <a href="contact.html" class="btn-primary">Request a Demo</a>
+            <a href="contact.html" class="btn-ghost">Get Pricing</a>
+          </div>
+        </div>
+        <div class="phc-visual">
+          <div class="product-mockup">
+            <div class="pm-header">
+              <span class="pm-dot red"></span>
+              <span class="pm-dot yellow"></span>
+              <span class="pm-dot green"></span>
+              <span class="pm-title">NyxConnect Dashboard</span>
+            </div>
+            <div class="pm-body">
+              <div class="pm-stat-row">
+                <div class="pm-stat"><span class="pm-val">2,847</span><span class="pm-lbl">Active Devices</span></div>
+                <div class="pm-stat"><span class="pm-val success">Online</span><span class="pm-lbl">Status</span></div>
+              </div>
+              <div class="pm-chart">
+                <div class="pm-bar" style="height:60%"></div>
+                <div class="pm-bar" style="height:80%"></div>
+                <div class="pm-bar" style="height:45%"></div>
+                <div class="pm-bar" style="height:90%"></div>
+                <div class="pm-bar" style="height:70%"></div>
+                <div class="pm-bar" style="height:95%"></div>
+                <div class="pm-bar active" style="height:75%"></div>
+              </div>
+              <div class="pm-row">
+                <div class="pm-device-row"><span class="pm-device-dot online"></span><span>Sensor Node 001</span><span class="pm-device-val">42.1°C</span></div>
+                <div class="pm-device-row"><span class="pm-device-dot online"></span><span>Sensor Node 002</span><span class="pm-device-val">87% RH</span></div>
+                <div class="pm-device-row"><span class="pm-device-dot warning"></span><span>Gateway LK-05</span><span class="pm-device-val">Alert</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="products-grid">
+
+      <div class="product-card">
+        <div class="product-card-header">
+          <span class="product-icon">🧠</span>
+          <div class="product-tag ai-tag">AI</div>
+        </div>
+        <h3>NyxMind Analytics</h3>
+        <p class="product-tagline">AI-powered business intelligence for SMEs</p>
+        <p>Plug NyxMind into your existing data sources and receive predictive forecasts, anomaly alerts, and strategic recommendations — no data science team required.</p>
+        <ul class="product-mini-features">
+          <li>Drag-and-drop dashboard builder</li>
+          <li>Revenue & demand forecasting</li>
+          <li>Automated weekly insights reports</li>
+          <li>CRM & ERP integrations</li>
+        </ul>
+        <div class="product-pricing-hint">Starting from <strong>LKR 45,000/mo</strong></div>
+        <a href="contact.html" class="btn-ghost">Learn More</a>
+      </div>
+
+      <div class="product-card featured">
+        <div class="product-card-header">
+          <span class="product-icon">⚙️</span>
+          <div class="product-tag saas-tag">SaaS</div>
+        </div>
+        <h3>NyxFlow ERP</h3>
+        <p class="product-tagline">Streamlined ERP built for Lankan businesses</p>
+        <p>A lightweight, cloud-native ERP solution designed around how Sri Lankan businesses actually operate — with support for LKR accounting, local compliance, and Sinhala/Tamil interfaces.</p>
+        <ul class="product-mini-features">
+          <li>Finance, HR & inventory modules</li>
+          <li>SLCFRS compliance built in</li>
+          <li>Mobile-first approvals workflow</li>
+          <li>WhatsApp notification integration</li>
+        </ul>
+        <div class="product-pricing-hint">Starting from <strong>LKR 95,000/mo</strong></div>
+        <a href="contact.html" class="btn-primary">Request Demo</a>
+      </div>
+
+      <div class="product-card">
+        <div class="product-card-header">
+          <span class="product-icon">🛡️</span>
+          <div class="product-tag sec-tag">Security</div>
+        </div>
+        <h3>NyxGuard</h3>
+        <p class="product-tagline">Continuous cybersecurity monitoring & compliance</p>
+        <p>24/7 threat monitoring, vulnerability scanning, and compliance dashboards for businesses that cannot afford a security breach. Includes incident response playbooks and a dedicated security analyst.</p>
+        <ul class="product-mini-features">
+          <li>Real-time threat detection</li>
+          <li>GDPR & ISO 27001 compliance checks</li>
+          <li>Automated vulnerability reports</li>
+          <li>Security awareness training portal</li>
+        </ul>
+        <div class="product-pricing-hint">Starting from <strong>LKR 75,000/mo</strong></div>
+        <a href="contact.html" class="btn-ghost">Learn More</a>
+      </div>
+
+      <div class="product-card">
+        <div class="product-card-header">
+          <span class="product-icon">💬</span>
+          <div class="product-tag ai-tag">AI</div>
+        </div>
+        <h3>NyxBot</h3>
+        <p class="product-tagline">AI customer service agent for websites & WhatsApp</p>
+        <p>Deploy an intelligent conversational agent on your website, Facebook, or WhatsApp in days. NyxBot understands Sinhala, Tamil, and English — and escalates to human agents seamlessly.</p>
+        <ul class="product-mini-features">
+          <li>Trilingual: Sinhala, Tamil, English</li>
+          <li>WhatsApp Business integration</li>
+          <li>Custom knowledge base training</li>
+          <li>Live handoff to human agents</li>
+        </ul>
+        <div class="product-pricing-hint">Starting from <strong>LKR 28,000/mo</strong></div>
+        <a href="contact.html" class="btn-ghost">Learn More</a>
+      </div>
+
+      <div class="product-card">
+        <div class="product-card-header">
+          <span class="product-icon">🚛</span>
+          <div class="product-tag iot-tag">IoT</div>
+        </div>
+        <h3>NyxTrack</h3>
+        <p class="product-tagline">Real-time fleet & asset tracking platform</p>
+        <p>Track your entire fleet, cold chain cargo, or high-value assets in real time. Geofencing, route optimization, driver behavior analytics, and maintenance scheduling — all in one platform.</p>
+        <ul class="product-mini-features">
+          <li>GPS + GSM + BLE tracking</li>
+          <li>Geofencing & alert zones</li>
+          <li>Driver scoring & safety reports</li>
+          <li>Cold chain temperature logging</li>
+        </ul>
+        <div class="product-pricing-hint">Starting from <strong>LKR 35,000/mo</strong></div>
+        <a href="contact.html" class="btn-ghost">Learn More</a>
+      </div>
+
+      <div class="product-card">
+        <div class="product-card-header">
+          <span class="product-icon">📑</span>
+          <div class="product-tag saas-tag">SaaS</div>
+        </div>
+        <h3>NyxDocs</h3>
+        <p class="product-tagline">Paperless document management for enterprises</p>
+        <p>Go completely paperless with intelligent document capture, approval workflows, digital signatures, and a searchable archive — built for the Sri Lankan regulatory environment.</p>
+        <ul class="product-mini-features">
+          <li>OCR document capture</li>
+          <li>Digital signature (legally valid)</li>
+          <li>Multi-level approval workflows</li>
+          <li>Integrated with NyxFlow ERP</li>
+        </ul>
+        <div class="product-pricing-hint">Starting from <strong>LKR 22,000/mo</strong></div>
+        <a href="contact.html" class="btn-ghost">Learn More</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-banner">
+  <div class="container">
+    <div class="cta-inner">
+      <div class="cta-orbs"><div class="cta-orb cta-orb-1"></div><div class="cta-orb cta-orb-2"></div></div>
+      <h2>Not Sure Which Product <span class="gradient-text">Fits You?</span></h2>
+      <p>Our consultants will analyze your needs and recommend the right solution — at no cost.</p>
+      <a href="contact.html" class="btn-primary btn-large">Book a Free Consultation →</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="logo-placeholder small"><span class="logo-icon">✦</span><span class="logo-text">NYX</span></div><p>Digitalizing the Future of Sri Lanka</p><div class="social-links"><a href="#" class="social-btn">in</a><a href="#" class="social-btn">tw</a><a href="#" class="social-btn">fb</a><a href="#" class="social-btn">ig</a></div></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="about.html">About Us</a></li><li><a href="what-we-do.html">What We Do</a></li><li><a href="services.html">Services</a></li><li><a href="products.html">Products</a></li></ul></div>
+      <div class="footer-col"><h4>Services</h4><ul><li><a href="services.html">IoT Solutions</a></li><li><a href="services.html">AI Solutions</a></li><li><a href="services.html">SaaS Development</a></li><li><a href="services.html">Digitalization</a></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><ul><li>📍 Colombo 03, Sri Lanka</li><li>📞 +94 11 234 5678</li><li>✉️ hello@nyxsolutions.lk</li><li><a href="contact.html">Get a Quote</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 Nyx Solutions (Pvt) Ltd. All rights reserved.</p><p>Crafted with purpose in 🇱🇰 Sri Lanka</p></div>
+  </div>
+</footer>
+
+<script src="scripts/main.js"></script>
+</body>
+</html>
